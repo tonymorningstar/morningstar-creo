@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="MORNINGSTAR CREO — Premium cinematic 3D portfolio. Cyberpunk luxury VFX experience.">
+  <title>MORNINGSTAR CREO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader" class="preloader">
+    <canvas id="preloader-canvas"></canvas>
+    <div class="preloader-vignette"></div>
+    <div class="preloader-status">
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill" id="preloader-progress"></div>
+      </div>
+      <span class="preloader-label" id="preloader-label">INITIALIZING</span>
+    </div>
+  </div>
+
+  <!-- Audio Toggle -->
+  <button id="audio-toggle" class="audio-toggle" aria-label="Toggle ambient audio">
+    <svg class="audio-icon audio-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+      <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+    </svg>
+    <svg class="audio-icon audio-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+      <line x1="23" y1="9" x2="17" y2="15"/>
+      <line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+  </button>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-indicator">
+    <div class="scroll-line">
+      <div class="scroll-fill" id="scroll-fill"></div>
+    </div>
+  </div>
+
+  <!-- Three.js Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Scroll Container -->
+  <div id="scroll-container" class="scroll-container">
+
+    <!-- Section 1: Hero -->
+    <section class="scroll-section" data-section="hero" id="section-hero">
+      <div class="section-overlay hero-overlay">
+        <p class="hero-tagline">CINEMATIC VFX · DEEPFAKE · STATIC ART</p>
+      </div>
+    </section>
+
+    <!-- Transition 1 -->
+    <section class="scroll-section scroll-section--transition" data-section="portal" id="section-portal"></section>
+
+    <!-- Section 2: Software Flyby -->
+    <section class="scroll-section scroll-section--tall" data-section="software" id="section-software">
+      <div class="section-overlay software-overlay">
+        <h2 class="section-label">TOOLS OF CREATION</h2>
+      </div>
+    </section>
+
+    <!-- Section 3: Static -->
+    <section class="scroll-section scroll-section--gallery" data-section="static" id="section-static">
+      <div class="gallery-block static-gallery" id="static-gallery">
+        <div class="gallery-grid gallery-grid--3">
+          <article class="gallery-card" data-index="0">
+            <div class="card-frame">
+              <div class="card-energy card-energy--cyan"></div>
+              <div class="card-energy card-energy--purple"></div>
+              <div class="card-inner">
+                <!-- Replace src with your portfolio image -->
+                <img class="card-image" src="" alt="Static Work 01" hidden>
+                <div class="card-placeholder">
+                  <span class="card-icon">◈</span>
+                  <span class="card-text">STATIC WORK 01</span>
+                </div>
+                <div class="card-reflection"></div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-card" data-index="1">
+            <div class="card-frame">
+              <div class="card-energy card-energy--cyan"></div>
+              <div class="card-energy card-energy--purple"></div>
+              <div class="card-inner">
+                <div class="card-placeholder">
+                  <span class="card-icon">◈</span>
+                  <span class="card-text">STATIC WORK 02</span>
+                </div>
+                <div class="card-reflection"></div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-card" data-index="2">
+            <div class="card-frame">
+              <div class="card-energy card-energy--cyan"></div>
+              <div class="card-energy card-energy--purple"></div>
+              <div class="card-inner">
+                <div class="card-placeholder">
+                  <span class="card-icon">◈</span>
+                  <span class="card-text">STATIC WORK 03</span>
+                </div>
+                <div class="card-reflection"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transition 2 -->
+    <section class="scroll-section scroll-section--transition" data-section="mirror-transition" id="section-mirror"></section>
+
+    <!-- Section 4: Deepfake -->
+    <section class="scroll-section scroll-section--gallery scroll-section--deepfake" data-section="deepfake" id="section-deepfake">
+      <div class="gallery-block deepfake-gallery" id="deepfake-gallery">
+        <div class="gallery-grid gallery-grid--6">
+          <article class="gallery-card gallery-card--video" data-index="0">
+            <div class="card-frame">
+              <div class="card-energy card-energy--cyan"></div>
+              <div class="card-energy card-energy--purple"></div>
+              <div class="card-inner">
+                <div class="card-placeholder card-placeholder--video">
+                  <span class="play-icon">▶</span>
+                  <span class="card-text">DEEPFAKE 01</span>
+                </div>
+                <div class="card-reflection"></div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-card gallery-card--video" data-index="1">
+            <div class="card-frame">
+              <div class="card-energy card-energy--cyan"></div>
+              <div class="card-energy card-energy--purple"></div>
+              <div class="card-inner">
+                <div class="card-placeholder card-placeholder--video">
+                  <span class="play-icon">▶</span>
+                  <span class="card-text">DEEPFAKE 02</span>
+                </div>
+                <div class="card-reflection"></div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-card gallery-card--video" data-index="2">
+            <div class="card-frame">
+              <div class="card-energy card-energy--cyan"></div>
+              <div class="card-energy card-energy--purple"></div>
+              <div class="card-inner">
+                <div class="card-placeholder card-placeholder--video">
+                  <span class="play-icon">▶</span>
+                  <span class="card-text">DEEPFAKE 03</span>
+                </div>
+                <div class="card-reflection"></div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-card gallery-card--video" data-index="3">
+            <div class="card-frame">
+              <div class="card-energy card-energy--cyan"></div>
+              <div class="card-energy card-energy--purple"></div>
+              <div class="card-inner">
+                <div class="card-placeholder card-placeholder--video">
+                  <span class="play-icon">▶</span>
+                  <span class="card-text">DEEPFAKE 04</span>
+                </div>
+                <div class="card-reflection"></div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-card gallery-card--video" data-index="4">
+            <div class="card-frame">
+              <div class="card-energy card-energy--cyan"></div>
+              <div class="card-energy card-energy--purple"></div>
+              <div class="card-inner">
+                <div class="card-placeholder card-placeholder--video">
+                  <span class="play-icon">▶</span>
+                  <span class="card-text">DEEPFAKE 05</span>
+                </div>
+                <div class="card-reflection"></div>
+              </div>
+            </div>
+          </article>
+          <article class="gallery-card gallery-card--video" data-index="5">
+            <div class="card-frame">
+              <div class="card-energy card-energy--cyan"></div>
+              <div class="card-energy card-energy--purple"></div>
+              <div class="card-inner">
+                <div class="card-placeholder card-placeholder--video">
+                  <span class="play-icon">▶</span>
+                  <span class="card-text">DEEPFAKE 06</span>
+                </div>
+                <div class="card-reflection"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Android Contact -->
+    <section class="scroll-section scroll-section--contact" data-section="contact" id="section-contact">
+      <div class="contact-hint" id="contact-hint">
+        <span>HOVER THE SIGN</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Contact Sign Hit Area (synced with 3D) -->
+  <a href="https://t.me/tony_morningstar" target="_blank" rel="noopener noreferrer" id="contact-link" class="contact-link" aria-label="Contact on Telegram"></a>
+
+  <script src="assets/vendor/dist/gsap.min.js"></script>
+  <script src="assets/vendor/dist/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/vendor/build/three.module.js",
+      "three/addons/": "./assets/vendor/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/bootstrap.js"></script>
+</body>
+</html>
